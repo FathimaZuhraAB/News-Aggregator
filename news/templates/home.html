@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Filter & Search -->
+<form method="get" class="row g-2 mb-4">
+  <div class="col-md-6">
+    <input type="text" name="q" class="form-control" placeholder="Search news..." value="{{ query }}">
+  </div>
+  <div class="col-md-4">
+    <select name="category" class="form-select">
+      <option value="All" {% if selected_category == 'All' %}selected{% endif %}>All Categories</option>
+      {% for key, name in categories %}
+        <option value="{{ key }}" {% if key == selected_category %}selected{% endif %}>{{ name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2">
+    <button type="submit" class="btn btn-dark w-100">Search</button>
+  </div>
+</form>
+
+<!-- News Cards -->
+<div class="row">
+  {% if news_articles %}
+    {% for article in news_articles %}
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          {% if article.urlToImage %}
+            <img src="{{ article.urlToImage }}" class="card-img-top" alt="Image">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ article.title }}</h5>
+            <p class="card-text">{{ article.description|truncatewords:25 }}</p>
+            <a href="{{ article.url }}" target="_blank" class="btn btn-primary btn-sm">Read More</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="text-muted">No articles found for your search or selected category.</p>
+  {% endif %}
+</div>
+{% endblock %}
